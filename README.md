@@ -244,6 +244,11 @@ npm test    # node --test, no dependencies
 The checks live in `src/`, one module each (`scan`, `plan`, `coverage`, `citations`, `privacy`,
 `markdown`, `build`); `src/cli.mjs` wires them to the command line.
 
+## See also
+
+- [claude-code-notebook](https://github.com/iosayin/claude-code-notebook) keeps Claude Code's working notes across context compaction, which helps on a long guide-writing session.
+- [agent-load-brake](https://github.com/iosayin/agent-load-brake) queues headless Claude Code sessions while the machine is overloaded, for when several chapter writers run in parallel.
+
 ## License
 
 [MIT](LICENSE)
