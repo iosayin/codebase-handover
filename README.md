@@ -1,5 +1,7 @@
 # codebase-handover
 
+[![npm](https://img.shields.io/npm/v/codebase-handover?color=cb3837&logo=npm)](https://www.npmjs.com/package/codebase-handover) [![ci](https://github.com/iosayin/codebase-handover/actions/workflows/ci.yml/badge.svg)](https://github.com/iosayin/codebase-handover/actions/workflows/ci.yml) [![license](https://img.shields.io/github/license/iosayin/codebase-handover)](LICENSE) ![node](https://img.shields.io/badge/node-%E2%89%A520-339933?logo=node.js&logoColor=white) ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+
 **Have an AI coding agent write a handover guide to a codebase you did not write, then check the guide against the code instead of trusting it.**
 
 <p align="center"><img src="https://raw.githubusercontent.com/iosayin/codebase-handover/main/docs/demo.gif" width="720" alt="Terminal demo on a fictional shop: scan the repository, check the section plan, catch one broken and one suspicious line citation in an AI-written guide, pass all checks on the fixed guide, and build the HTML page"></p>
@@ -44,17 +46,14 @@ for it:
 
 ## Quick start
 
-The package is not published to a registry yet. Run it from a checkout:
+Nothing to install. With Node.js 20 or newer:
 
 ```sh
-git clone https://github.com/iosayin/codebase-handover.git
-cd codebase-handover
-npm test                      # optional: runs the test suite, no install step needed
-npm link                      # optional: puts `codebase-handover` on your PATH
+npx codebase-handover --help
 ```
 
-Without `npm link`, use `node /path/to/codebase-handover/bin/codebase-handover.mjs` wherever this
-README says `codebase-handover`.
+The examples below write `codebase-handover` for short. Put `npx` in front, or install it once
+with `npm install -g codebase-handover`.
 
 Then, in the repository you are taking over:
 
@@ -67,8 +66,10 @@ codebase-handover verify all --out handover --strict
 codebase-handover build --out handover       # handover/index.html
 ```
 
-To have Claude Code do the writing, copy `skills/codebase-handover/` into your skills folder
-(for example `.claude/skills/` in the repository) and ask it to write a handover guide. Other
+To have Claude Code do the writing, copy
+[`skills/codebase-handover/`](skills/codebase-handover/) from this repository into your skills
+folder (for example `.claude/skills/` in the repository you are taking over) and ask it to write
+a handover guide. Other
 agents can be pointed at [`WORKFLOW.md`](WORKFLOW.md) and the templates.
 
 ## Commands
@@ -235,6 +236,8 @@ checked against what the sentence says.
 ## Development
 
 ```sh
+git clone https://github.com/iosayin/codebase-handover.git
+cd codebase-handover
 npm test    # node --test, no dependencies
 ```
 
