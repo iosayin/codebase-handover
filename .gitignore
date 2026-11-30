@@ -1,0 +1,5 @@
+node_modules/
+*.tgz
+.DS_Store
+# Guides you generate for your own repositories (the example under examples/ is tracked)
+/handover/

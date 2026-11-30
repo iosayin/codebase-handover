@@ -1,0 +1,184 @@
+{
+  "tool": "codebase-handover",
+  "formatVersion": 1,
+  "root": "../repo",
+  "source": "walk",
+  "commit": null,
+  "branch": null,
+  "ignore": [],
+  "totals": {
+    "files": 21,
+    "bytes": 13577,
+    "lines": 429
+  },
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 220,
+      "lines": 6,
+      "kind": "config",
+      "language": "Env",
+      "binary": false
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 203,
+      "lines": 8,
+      "kind": "config",
+      "language": "Dockerfile",
+      "binary": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 414,
+      "lines": 17,
+      "kind": "docs",
+      "language": "Markdown",
+      "binary": false
+    },
+    {
+      "path": "app/__init__.py",
+      "bytes": 29,
+      "lines": 1,
+      "kind": "code",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "app/db.py",
+      "bytes": 396,
+      "lines": 19,
+      "kind": "code",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "app/jobs/expire_unpaid.py",
+      "bytes": 573,
+      "lines": 18,
+      "kind": "code",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "app/main.py",
+      "bytes": 1593,
+      "lines": 46,
+      "kind": "code",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "app/orders/models.py",
+      "bytes": 695,
+      "lines": 30,
+      "kind": "code",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "app/orders/services.py",
+      "bytes": 2553,
+      "lines": 64,
+      "kind": "code",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "app/payments/client.py",
+      "bytes": 1454,
+      "lines": 39,
+      "kind": "code",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "app/payments/webhooks.py",
+      "bytes": 773,
+      "lines": 21,
+      "kind": "code",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "app/settings.py",
+      "bytes": 664,
+      "lines": 22,
+      "kind": "code",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "crontab",
+      "bytes": 103,
+      "lines": 2,
+      "kind": "config",
+      "language": "Crontab",
+      "binary": false
+    },
+    {
+      "path": "docker-compose.yml",
+      "bytes": 448,
+      "lines": 22,
+      "kind": "config",
+      "language": "YAML",
+      "binary": false
+    },
+    {
+      "path": "migrations/001_init.sql",
+      "bytes": 631,
+      "lines": 17,
+      "kind": "code",
+      "language": "SQL",
+      "binary": false
+    },
+    {
+      "path": "pyproject.toml",
+      "bytes": 293,
+      "lines": 16,
+      "kind": "config",
+      "language": "TOML",
+      "binary": false
+    },
+    {
+      "path": "tests/test_orders.py",
+      "bytes": 618,
+      "lines": 16,
+      "kind": "test",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "tests/test_payments.py",
+      "bytes": 387,
+      "lines": 14,
+      "kind": "test",
+      "language": "Python",
+      "binary": false
+    },
+    {
+      "path": "web/checkout.js",
+      "bytes": 983,
+      "lines": 31,
+      "kind": "code",
+      "language": "JavaScript",
+      "binary": false
+    },
+    {
+      "path": "web/index.html",
+      "bytes": 397,
+      "lines": 17,
+      "kind": "code",
+      "language": "HTML",
+      "binary": false
+    },
+    {
+      "path": "web/styles.css",
+      "bytes": 150,
+      "lines": 3,
+      "kind": "code",
+      "language": "CSS",
+      "binary": false
+    }
+  ]
+}

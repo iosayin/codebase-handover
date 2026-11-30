@@ -1,0 +1,49 @@
+{
+  "name": "codebase-handover",
+  "version": "0.1.0",
+  "description": "Have an AI coding agent write a handover guide to a codebase you did not write, then check it deterministically: every file covered, every file:line citation real, no secrets left in.",
+  "type": "module",
+  "bin": {
+    "codebase-handover": "bin/codebase-handover.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "handover",
+    "onboarding",
+    "documentation",
+    "codebase",
+    "code-review",
+    "citations",
+    "verification",
+    "ai-agents",
+    "claude-code",
+    "developer-tools"
+  ],
+  "license": "MIT",
+  "author": "iosayin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iosayin/codebase-handover.git"
+  },
+  "homepage": "https://github.com/iosayin/codebase-handover#readme",
+  "bugs": {
+    "url": "https://github.com/iosayin/codebase-handover/issues"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skills/",
+    "WORKFLOW.md",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ]
+}

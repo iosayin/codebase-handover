@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="codebase-handover">
+<title>Acme Shop: handover guide</title>
+<style>
+:root{--bg:#fbfbfa;--fg:#1d1f21;--muted:#5f6368;--line:#e2e2df;--accent:#1f6feb;--code:#f1f1ee;--mark:#fff3b0;--side:#f4f4f1}
+@media (prefers-color-scheme: dark){:root{--bg:#121416;--fg:#e6e6e3;--muted:#a0a4a8;--line:#2c3034;--accent:#6ea8fe;--code:#1d2124;--mark:#5c4b00;--side:#171a1d}}
+*{box-sizing:border-box}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .title{font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top input{width:min(320px,45vw);padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit}
+.menu{display:none;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--side);color:var(--fg);font:inherit}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr)}
+nav{position:sticky;top:53px;align-self:start;max-height:calc(100vh - 53px);overflow:auto;padding:16px;border-right:1px solid var(--line);background:var(--side);font-size:14px}
+nav ul{list-style:none;margin:0;padding:0}
+nav li{margin:4px 0}
+nav ul ul{margin:2px 0 8px 10px}
+nav li.l3{margin-left:12px}
+nav a{text-decoration:none;color:var(--fg)}
+nav a.doc-link{font-weight:600}
+nav a:hover{color:var(--accent)}
+main{padding:24px clamp(16px,4vw,48px) 80px;max-width:980px;min-width:0}
+.doc{padding-bottom:32px;margin-bottom:32px;border-bottom:1px solid var(--line)}
+.doc-file{margin:0;color:var(--muted);font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+h1,h2,h3,h4{line-height:1.25;margin:1.4em 0 .5em}
+h1{font-size:1.8em;margin-top:.3em}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9em}
+code{background:var(--code);padding:.1em .3em;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow:auto}
+pre code{background:none;padding:0;overflow-wrap:normal}
+pre.mermaid{background:none;text-align:center}
+blockquote{margin:1em 0;padding:.2em 1em;border-left:4px solid var(--line);color:var(--muted)}
+.table-wrap{overflow-x:auto;margin:1em 0}
+table{border-collapse:collapse;min-width:50%}
+th,td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
+th{background:var(--side);text-align:left}
+hr{border:0;border-top:1px solid var(--line)}
+#results{margin-bottom:24px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;background:var(--side)}
+#results ol{margin:8px 0 0;padding-left:20px}
+#results li{margin:6px 0}
+#results small{display:block;color:var(--muted)}
+.hit{background:var(--mark);transition:background 1.5s}
+@media (max-width:860px){
+  .layout{display:block}
+  .menu{display:inline-block}
+  nav{display:none;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+  nav.open{display:block}
+  .top{flex-wrap:wrap}
+  .top input{width:100%;order:3}
+}
+@media print{.top,nav,#results{display:none}.layout{display:block}}
+</style>
+</head>
+<body>
+<header class="top">
+  <button class="menu" type="button" aria-controls="toc" aria-expanded="false">Contents</button>
+  <span class="title">Acme Shop: handover guide</span>
+  <input id="q" type="search" placeholder="Search" aria-label="Search the guide" autocomplete="off">
+</header>
+<div class="layout">
+<nav id="toc" aria-label="Contents"><ul>
+<li><a class="doc-link" href="#doc-00-scope">Acme Shop: handover guide</a><ul><li class="l2"><a href="#doc-00-scope--what-this-guide-describes">What this guide describes</a></li><li class="l2"><a href="#doc-00-scope--what-runs-in-production">What runs in production</a></li><li class="l2"><a href="#doc-00-scope--out-of-scope">Out of scope</a></li><li class="l2"><a href="#doc-00-scope--how-to-read-this-guide">How to read this guide</a></li></ul></li>
+<li><a class="doc-link" href="#doc-01-system-map">System map</a><ul><li class="l2"><a href="#doc-01-system-map--parts">Parts</a></li><li class="l2"><a href="#doc-01-system-map--deployment">Deployment</a></li><li class="l2"><a href="#doc-01-system-map--configuration">Configuration</a></li></ul></li>
+<li><a class="doc-link" href="#doc-02-section-plan">Section plan</a></li>
+<li><a class="doc-link" href="#doc-questions-for-previous-team">Questions for the previous team</a></li>
+<li><a class="doc-link" href="#doc-chapters-01-orders">Orders</a><ul><li class="l2"><a href="#doc-chapters-01-orders--what-this-part-does">What this part does</a></li><li class="l2"><a href="#doc-chapters-01-orders--who-uses-it-and-where">Who uses it and where</a></li><li class="l2"><a href="#doc-chapters-01-orders--end-to-end-flow">End-to-end flow</a></li><li class="l2"><a href="#doc-chapters-01-orders--data">Data</a></li><li class="l2"><a href="#doc-chapters-01-orders--states-and-transitions">States and transitions</a></li><li class="l2"><a href="#doc-chapters-01-orders--background-jobs">Background jobs</a></li><li class="l2"><a href="#doc-chapters-01-orders--external-services-and-settings">External services and settings</a></li><li class="l2"><a href="#doc-chapters-01-orders--money-data-and-irreversible-steps">Money, data and irreversible steps</a></li><li class="l2"><a href="#doc-chapters-01-orders--fragile-spots-and-suspects">Fragile spots and suspects</a></li><li class="l2"><a href="#doc-chapters-01-orders--tests">Tests</a></li><li class="l2"><a href="#doc-chapters-01-orders--try-it-yourself">Try it yourself</a></li><li class="l2"><a href="#doc-chapters-01-orders--file-by-file">File by file</a></li><li class="l2"><a href="#doc-chapters-01-orders--glossary">Glossary</a></li><li class="l2"><a href="#doc-chapters-01-orders--open-questions">Open questions</a></li></ul></li>
+<li><a class="doc-link" href="#doc-chapters-02-payments-and-platform">Payments and platform</a><ul><li class="l2"><a href="#doc-chapters-02-payments-and-platform--what-this-part-does">What this part does</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--who-uses-it-and-where">Who uses it and where</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--end-to-end-flow">End-to-end flow</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--data">Data</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--states-and-transitions">States and transitions</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--background-jobs">Background jobs</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--external-services-and-settings">External services and settings</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--money-data-and-irreversible-steps">Money, data and irreversible steps</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--fragile-spots-and-suspects">Fragile spots and suspects</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--tests">Tests</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--try-it-yourself">Try it yourself</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--file-by-file">File by file</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--glossary">Glossary</a></li><li class="l2"><a href="#doc-chapters-02-payments-and-platform--open-questions">Open questions</a></li></ul></li>
+<li><a class="doc-link" href="#doc-inventory">Inventory</a><ul><li class="l2"><a href="#doc-inventory--by-kind">By kind</a></li><li class="l2"><a href="#doc-inventory--by-language">By language</a></li><li class="l2"><a href="#doc-inventory--by-top-level-directory">By top-level directory</a></li></ul></li>
+</ul></nav>
+<main>
+<div id="results" hidden></div>
+<section class="doc" id="doc-00-scope" data-file="00-scope.md">
+<p class="doc-file">00-scope.md</p>
+<h1 id="doc-00-scope--acme-shop-handover-guide">Acme Shop: handover guide</h1>
+<blockquote>
+<p>This is a worked example. Acme Shop, Northwind Payments and every name in it are fictional.</p>
+</blockquote>
+<h2 id="doc-00-scope--what-this-guide-describes">What this guide describes</h2>
+<div class="table-wrap"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Repository</td><td><code>examples/acme-shop/repo</code> in the codebase-handover repository</td></tr><tr><td>Branch / commit</td><td>Not a git repository of its own; the files as they are in this folder</td></tr><tr><td>Written for</td><td>Someone taking over the shop who did not write it</td></tr><tr><td>Written by</td><td>An AI coding agent following <code>WORKFLOW.md</code>, checked with <code>codebase-handover verify all</code></td></tr></tbody></table></div>
+<h2 id="doc-00-scope--what-runs-in-production">What runs in production</h2>
+<p><strong>Not determinable from code.</strong> The repository contains a <code>docker-compose.yml</code> with an API,
+a database and a cron container (docker-compose.yml:1-22), but nothing says whether production
+uses this file, another orchestrator, or a managed database. See
+<a href="#doc-questions-for-previous-team">questions for the previous team</a>.</p>
+<h2 id="doc-00-scope--out-of-scope">Out of scope</h2>
+<ul>
+<li>The payment provider&#39;s own dashboard and account settings.</li>
+<li>Any infrastructure outside this repository (DNS, TLS, backups).</li>
+</ul>
+<h2 id="doc-00-scope--how-to-read-this-guide">How to read this guide</h2>
+<ol>
+<li><a href="#doc-01-system-map">System map</a>: the parts and how they connect.</li>
+<li><a href="#doc-02-section-plan">Section plan</a>: how the files are split into chapters.</li>
+<li>The chapters: <a href="#doc-chapters-01-orders">Orders</a> and <a href="#doc-chapters-02-payments-and-platform">Payments and platform</a>.</li>
+</ol>
+<p>Every claim about the code carries a <code>path:line</code> citation that <code>codebase-handover verify citations</code>
+has checked against the files. The check proves the cited lines exist and that a named identifier
+appears near them. It does not prove the explanation is right: open the citation when it matters.</p>
+</section>
+<section class="doc" id="doc-01-system-map" data-file="01-system-map.md">
+<p class="doc-file">01-system-map.md</p>
+<h1 id="doc-01-system-map--system-map">System map</h1>
+<pre><code class="language-mermaid">flowchart LR
+  browser[Storefront page\nweb/] --&gt;|POST /api/orders| api[API\napp/main.py]
+  api --&gt; db[(PostgreSQL\norders, order_items)]
+  api --&gt;|create checkout, refund| provider[Northwind Payments\nfictional provider]
+  provider --&gt;|webhook payment.succeeded| api
+  cron[cron container\nevery 5 min] --&gt;|expire_unpaid| db</code></pre>
+<h2 id="doc-01-system-map--parts">Parts</h2>
+<div class="table-wrap"><table><thead><tr><th>Part</th><th>What it does</th><th>Where</th><th>How it starts</th></tr></thead><tbody><tr><td>Storefront</td><td>Static page with a cart kept in the browser and a checkout form</td><td>web/index.html:1-17, web/checkout.js:1-31</td><td>Served by the API as static files (app/main.py:46)</td></tr><tr><td>API</td><td>FastAPI app: create order, read order, cancel, payment webhook</td><td>app/main.py:12-43</td><td><code>uvicorn app.main:app</code> in the container (Dockerfile:8)</td></tr><tr><td>Database</td><td>PostgreSQL with two tables, <code>orders</code> and <code>order_items</code></td><td>migrations/001_init.sql:1-17</td><td><code>postgres:16</code> service; the migration runs on first start (docker-compose.yml:9-16)</td></tr><tr><td>Payment provider</td><td>Hosted checkout and refunds over HTTP</td><td>app/payments/client.py:10-39</td><td>External service; base URL and key come from settings (app/settings.py:14-22)</td></tr><tr><td>Scheduled job</td><td>Marks orders pending longer than the TTL as expired</td><td>app/jobs/expire_unpaid.py:6-14</td><td>The cron service runs it every 5 minutes (crontab:2, docker-compose.yml:17-22)</td></tr><tr><td>Queue</td><td>None found in the code</td><td>-</td><td>-</td></tr><tr><td>File storage</td><td>None found in the code</td><td>-</td><td>-</td></tr></tbody></table></div>
+<h2 id="doc-01-system-map--deployment">Deployment</h2>
+<p>The only deployment description in the repository is <code>docker-compose.yml</code> and the <code>Dockerfile</code>.
+How and where production is deployed is <strong>not determinable from code</strong>.</p>
+<h2 id="doc-01-system-map--configuration">Configuration</h2>
+<p>Settings are read from environment variables in <code>load_settings</code> (app/settings.py:14). The names are
+listed in <code>.env.example</code> (.env.example:2-6). No values are reproduced in this guide.</p>
+</section>
+<section class="doc" id="doc-02-section-plan" data-file="02-section-plan.md">
+<p class="doc-file">02-section-plan.md</p>
+<h1 id="doc-02-section-plan--section-plan">Section plan</h1>
+<p>The repository is small, so it is split into two sections. Every file is in exactly one section
+(<code>codebase-handover plan check</code> passes on <code>sections.tsv</code>).</p>
+<div class="table-wrap"><table><thead><tr><th>Section</th><th>Chapter</th><th style="text-align:right">Files</th><th>Why together</th></tr></thead><tbody><tr><td><code>orders</code></td><td><a href="#doc-chapters-01-orders">Orders</a></td><td style="text-align:right">12</td><td>The order life cycle from cart to expiry, including the API routes and the schema</td></tr><tr><td><code>payments-and-platform</code></td><td><a href="#doc-chapters-02-payments-and-platform">Payments and platform</a></td><td style="text-align:right">9</td><td>Talking to the payment provider, settings, and how the containers are built and started</td></tr></tbody></table></div>
+</section>
+<section class="doc" id="doc-questions-for-previous-team" data-file="questions-for-previous-team.md">
+<p class="doc-file">questions-for-previous-team.md</p>
+<h1 id="doc-questions-for-previous-team--questions-for-the-previous-team">Questions for the previous team</h1>
+<p>Only things the code cannot answer. Each has a one-line reason.</p>
+<ol>
+<li><strong>Is <code>docker-compose.yml</code> what runs in production?</strong> The repository has no other deployment description (docker-compose.yml:1-22).</li>
+<li><strong>Where do the production values of <code>PAYMENT_API_KEY</code> and <code>PAYMENT_WEBHOOK_SECRET</code> live, and who can rotate them?</strong> Only the names are in the repository (.env.example:4-5).</li>
+<li><strong>Who owns the payment provider account and its dashboard login?</strong> Refunds and disputes are handled there, not in this code.</li>
+<li><strong>Are database backups taken, where, and has a restore ever been tested?</strong> Nothing in the repository sets up backups.</li>
+<li><strong>Were refunds ever issued by hand in the provider dashboard?</strong> If so, <code>orders.status</code> may disagree with the provider for those orders.</li>
+<li><strong>What happens to a payment that arrives after an order expired?</strong> The code rejects that transition (app/orders/models.py:14-17); is there a manual process for it?</li>
+<li><strong>Are migrations other than <code>001_init.sql</code> applied by hand anywhere?</strong> Only one migration exists and it runs only on an empty database volume.</li>
+</ol>
+</section>
+<section class="doc" id="doc-chapters-01-orders" data-file="chapters/01-orders.md">
+<p class="doc-file">chapters/01-orders.md</p>
+<h1 id="doc-chapters-01-orders--orders">Orders</h1>
+<h2 id="doc-chapters-01-orders--what-this-part-does">What this part does</h2>
+<p>A customer fills a cart on the storefront and presses <strong>Pay</strong>. The API stores an order as
+<code>pending</code>, asks the payment provider for a checkout page and sends the customer there. When
+the provider reports a successful payment the order becomes <code>paid</code>. A pending order that is not
+paid within the TTL becomes <code>expired</code>.</p>
+<p><em>Example (fictional):</em> Dana orders two mugs at 12.00 each. An order with <code>total_cents = 2400</code>
+is created as <code>pending</code>; Dana pays; the webhook marks it <code>paid</code>. Had Dana closed the tab, the
+cron job would have marked it <code>expired</code> within about 35 minutes.</p>
+<h2 id="doc-chapters-01-orders--who-uses-it-and-where">Who uses it and where</h2>
+<ul>
+<li>Customers: the storefront page (web/index.html:1-17) and its script (web/checkout.js:14-28).</li>
+<li>Support staff: <code>POST /api/orders/{id}/cancel</code> (app/main.py:28-34). No admin interface was found.</li>
+</ul>
+<h2 id="doc-chapters-01-orders--end-to-end-flow">End-to-end flow</h2>
+<pre><code class="language-mermaid">sequenceDiagram
+  participant B as Browser
+  participant A as API
+  participant D as Database
+  participant P as Payment provider
+  B-&gt;&gt;A: POST /api/orders (email, items, return_url)
+  A-&gt;&gt;D: insert order (pending) and items
+  A-&gt;&gt;P: create checkout
+  P--&gt;&gt;A: redirect_url
+  A--&gt;&gt;B: checkout_url
+  B-&gt;&gt;P: customer pays
+  P-&gt;&gt;A: webhook payment.succeeded
+  A-&gt;&gt;D: status = paid</code></pre>
+<ol>
+<li>The form submit handler <code>submitCheckout</code> posts the cart to <code>/api/orders</code> (web/checkout.js:14-21).</li>
+<li><code>post_order</code> creates the order and a checkout (app/main.py:13-16).</li>
+<li><code>create_order</code> sums the line items and inserts the order and its items in one transaction (app/orders/services.py:10-24).</li>
+<li>The browser is sent to the provider&#39;s checkout URL (web/checkout.js:26-27).</li>
+<li>On success the webhook calls <code>mark_paid</code> (app/orders/services.py:47-54); see the payments chapter.</li>
+</ol>
+<h2 id="doc-chapters-01-orders--data">Data</h2>
+<div class="table-wrap"><table><thead><tr><th>Table</th><th>Key columns</th><th>Defined at</th></tr></thead><tbody><tr><td><code>orders</code></td><td><code>id</code>, <code>customer_email</code>, <code>total_cents</code>, <code>status</code>, <code>payment_id</code>, <code>created_at</code></td><td>migrations/001_init.sql:1-8</td></tr><tr><td><code>order_items</code></td><td><code>order_id</code>, <code>sku</code>, <code>quantity</code>, <code>unit_cents</code></td><td>migrations/001_init.sql:10-15</td></tr></tbody></table></div>
+<p><code>customer_email</code> is personal data. <code>status</code> is free text in the database; the allowed values are
+only enforced in Python (app/orders/models.py:5-10).</p>
+<h2 id="doc-chapters-01-orders--states-and-transitions">States and transitions</h2>
+<pre><code class="language-text">pending --&gt; paid --&gt; refunded
+pending --&gt; cancelled
+pending --&gt; expired</code></pre>
+<p>The allowed moves are in <code>TRANSITIONS</code> (app/orders/models.py:14-17) and checked by
+<code>can_transition</code> (app/orders/models.py:29-30). <code>set_status</code> raises <code>InvalidTransition</code> for
+anything else (app/orders/services.py:38-40).
+Every status change in this file goes through <code>set_status</code> (app/orders/services.py:38-44, 54, 63-64).</p>
+<h2 id="doc-chapters-01-orders--background-jobs">Background jobs</h2>
+<p><code>expire_unpaid</code> sets <code>pending</code> orders older than <code>ORDER_TTL_MINUTES</code> to <code>expired</code>
+(app/jobs/expire_unpaid.py:6-14). It is run every 5 minutes from cron; see the payments and platform chapter.</p>
+<h2 id="doc-chapters-01-orders--external-services-and-settings">External services and settings</h2>
+<ul>
+<li><code>DATABASE_URL</code>, read by <code>connect</code> (app/db.py:9-11).</li>
+<li><code>ORDER_TTL_MINUTES</code>, read by <code>expire_unpaid</code> (app/jobs/expire_unpaid.py:7).</li>
+</ul>
+<h2 id="doc-chapters-01-orders--money-data-and-irreversible-steps">Money, data and irreversible steps</h2>
+<ul>
+<li><strong>Order total comes from the browser.</strong> <code>create_order</code> multiplies <code>unit_cents</code> sent by the client (app/orders/services.py:11); the cart comment says prices come from the page (web/checkout.js:1). A customer can change the price they pay.</li>
+<li>On a paid order, <code>cancel_order</code> (app/orders/services.py:60-63) calls the provider&#39;s refund before changing the status.</li>
+</ul>
+<h2 id="doc-chapters-01-orders--fragile-spots-and-suspects">Fragile spots and suspects</h2>
+<p><strong>Certain (read in the code):</strong></p>
+<ul>
+<li>Client-supplied prices, as above.</li>
+<li><code>expire_unpaid</code> updates rows with raw SQL (app/jobs/expire_unpaid.py:9-13), so the transition table is not consulted.</li>
+</ul>
+<p><strong>Suspected (not confirmed by running anything):</strong></p>
+<ul>
+<li>A payment that succeeds after the order expired: <code>mark_paid</code> calls <code>set_status</code> (app/orders/services.py:54), which rejects <code>expired -&gt; paid</code>. The webhook would then fail and the customer may have paid for an expired order.</li>
+<li><code>status</code> has no database constraint, so a typo in SQL elsewhere would not be caught (migrations/001_init.sql:5).</li>
+</ul>
+<h2 id="doc-chapters-01-orders--tests">Tests</h2>
+<p><code>tests/test_orders.py</code> checks the transition table only (tests/test_orders.py:4-16). No test touches
+the database, the API routes or the storefront.</p>
+<h2 id="doc-chapters-01-orders--try-it-yourself">Try it yourself</h2>
+<ol>
+<li><code>cp .env.example .env</code> and start the stack: <code>docker compose up --build</code>.</li>
+<li>Create an order: <code>curl -X POST localhost:8000/api/orders -H &#39;Content-Type: application/json&#39; -d &#39;{&quot;email&quot;:&quot;dana@example.com&quot;,&quot;items&quot;:[{&quot;sku&quot;:&quot;MUG&quot;,&quot;quantity&quot;:2,&quot;unit_cents&quot;:1200}],&quot;return_url&quot;:&quot;http://localhost:8000/&quot;}&#39;</code>.</li>
+<li>Read it back with <code>curl localhost:8000/api/orders/1</code> and watch it turn <code>expired</code> after the TTL.</li>
+</ol>
+<h2 id="doc-chapters-01-orders--file-by-file">File by file</h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Role</th></tr></thead><tbody><tr><td>README.md</td><td>Short project description and local run instructions</td></tr><tr><td>app/<strong>init</strong>.py</td><td>Package marker</td></tr><tr><td>app/db.py</td><td><code>connect</code> context manager: one connection per call, commit or roll back</td></tr><tr><td>app/main.py</td><td>API routes and static file mount</td></tr><tr><td>app/jobs/expire_unpaid.py</td><td>Scheduled expiry of unpaid orders</td></tr><tr><td>app/orders/models.py</td><td><code>OrderStatus</code>, <code>Order</code> and the transition table</td></tr><tr><td>app/orders/services.py</td><td>Create, load, pay, cancel orders</td></tr><tr><td>migrations/001_init.sql</td><td>Initial schema</td></tr><tr><td>tests/test_orders.py</td><td>Transition table tests</td></tr><tr><td>web/index.html</td><td>Storefront page</td></tr><tr><td>web/checkout.js</td><td>Cart rendering and checkout submit</td></tr><tr><td>web/styles.css</td><td>Storefront styles</td></tr></tbody></table></div>
+<h2 id="doc-chapters-01-orders--glossary">Glossary</h2>
+<ul>
+<li><strong>TTL</strong>: how long an order may stay <code>pending</code> before it is expired.</li>
+<li><strong>Checkout URL</strong>: the provider-hosted payment page the customer is redirected to.</li>
+</ul>
+<h2 id="doc-chapters-01-orders--open-questions">Open questions</h2>
+<ul>
+<li>Should prices be looked up on the server? (Product decision; see &quot;Money&quot; above.)</li>
+<li>See also <a href="#doc-questions-for-previous-team">questions for the previous team</a>.</li>
+</ul>
+</section>
+<section class="doc" id="doc-chapters-02-payments-and-platform" data-file="chapters/02-payments-and-platform.md">
+<p class="doc-file">chapters/02-payments-and-platform.md</p>
+<h1 id="doc-chapters-02-payments-and-platform--payments-and-platform">Payments and platform</h1>
+<h2 id="doc-chapters-02-payments-and-platform--what-this-part-does">What this part does</h2>
+<p>Talks to the payment provider (create a checkout, issue a refund), receives its webhooks, reads
+settings from the environment, and packages everything into containers.</p>
+<p><em>Example (fictional):</em> when Dana pays, the provider calls <code>POST /api/payments/webhook</code> with a
+signed body. The signature is checked and order 1 is marked paid.</p>
+<h2 id="doc-chapters-02-payments-and-platform--who-uses-it-and-where">Who uses it and where</h2>
+<ul>
+<li>The payment provider, through the webhook route (app/main.py:37-43).</li>
+<li>Operators, through <code>docker compose</code> and the environment file.</li>
+</ul>
+<h2 id="doc-chapters-02-payments-and-platform--end-to-end-flow">End-to-end flow</h2>
+<ol>
+<li><code>PaymentClient.from_settings</code> builds a client from the environment (app/payments/client.py:20-23).</li>
+<li><code>create_checkout</code> posts to <code>/checkouts</code> and returns <code>redirect_url</code> (app/payments/client.py:25-33).</li>
+<li>The provider calls the webhook; <code>handle_event</code> checks the signature with <code>verify_signature</code> (app/payments/webhooks.py:13-16).</li>
+<li>For <code>payment.succeeded</code>, <code>mark_paid</code> is called with the order reference (app/payments/webhooks.py:17-19).</li>
+</ol>
+<h2 id="doc-chapters-02-payments-and-platform--data">Data</h2>
+<p>No tables of its own. The provider&#39;s <code>payment_id</code> is stored on the order (app/orders/services.py:52).</p>
+<h2 id="doc-chapters-02-payments-and-platform--states-and-transitions">States and transitions</h2>
+<p>See the orders chapter. Webhook outcomes are <code>rejected</code>, <code>paid</code> or <code>ignored</code> (app/payments/webhooks.py:16-21).</p>
+<h2 id="doc-chapters-02-payments-and-platform--background-jobs">Background jobs</h2>
+<p>The crontab file runs the expiry job every 5 minutes (crontab:2) in the cron service (docker-compose.yml:17-22).</p>
+<h2 id="doc-chapters-02-payments-and-platform--external-services-and-settings">External services and settings</h2>
+<p>Settings are loaded by <code>load_settings</code> (app/settings.py:14-22). Variable names only:
+<code>DATABASE_URL</code>, <code>PAYMENT_API_URL</code>, <code>PAYMENT_API_KEY</code>, <code>PAYMENT_WEBHOOK_SECRET</code>, <code>ORDER_TTL_MINUTES</code>
+(.env.example:2-6).</p>
+<h2 id="doc-chapters-02-payments-and-platform--money-data-and-irreversible-steps">Money, data and irreversible steps</h2>
+<ul>
+<li><code>refund</code> sends money back and cannot be undone from this code (app/payments/client.py:35-39).</li>
+<li>No idempotency key is sent with refunds; the code comment says a retry can refund twice (app/payments/client.py:36).</li>
+</ul>
+<h2 id="doc-chapters-02-payments-and-platform--fragile-spots-and-suspects">Fragile spots and suspects</h2>
+<p><strong>Certain:</strong></p>
+<ul>
+<li>Refund without an idempotency key, as above.</li>
+<li>Failed and disputed payment events are ignored (app/payments/webhooks.py:20-21).</li>
+</ul>
+<p><strong>Suspected:</strong></p>
+<ul>
+<li>The webhook handler parses the JSON body separately from the bytes it verifies (app/main.py:39-40). This looks consistent but has no test.</li>
+<li>The compose file hard-codes a placeholder database password (docker-compose.yml:13); whether production uses it is unknown.</li>
+</ul>
+<h2 id="doc-chapters-02-payments-and-platform--tests">Tests</h2>
+<p><code>tests/test_payments.py</code> checks <code>verify_signature</code> both ways (tests/test_payments.py:7-14). The
+HTTP client is not tested, although <code>respx</code> is listed as a test dependency (pyproject.toml:13).</p>
+<h2 id="doc-chapters-02-payments-and-platform--try-it-yourself">Try it yourself</h2>
+<ol>
+<li>Compute a signature for a test body with any secret, set <code>PAYMENT_WEBHOOK_SECRET</code> to the same secret, and post it to <code>/api/payments/webhook</code> with an <code>x-signature</code> header.</li>
+<li>Change one byte of the body and confirm the API answers 401 (app/main.py:41-42).</li>
+</ol>
+<h2 id="doc-chapters-02-payments-and-platform--file-by-file">File by file</h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Role</th></tr></thead><tbody><tr><td>.env.example</td><td>Names of the environment variables</td></tr><tr><td>Dockerfile</td><td>Image for the API and cron containers</td></tr><tr><td>app/payments/client.py</td><td>HTTP client for the provider: checkout and refund</td></tr><tr><td>app/payments/webhooks.py</td><td>Webhook signature check and event handling</td></tr><tr><td>app/settings.py</td><td>Settings from environment variables</td></tr><tr><td>crontab</td><td>Schedule for the expiry job</td></tr><tr><td>docker-compose.yml</td><td>Local stack: api, db, cron</td></tr><tr><td>pyproject.toml</td><td>Python package metadata and dependencies</td></tr><tr><td>tests/test_payments.py</td><td>Signature tests</td></tr></tbody></table></div>
+<h2 id="doc-chapters-02-payments-and-platform--glossary">Glossary</h2>
+<ul>
+<li><strong>Webhook</strong>: an HTTP call from the provider to the shop when something happens to a payment.</li>
+<li><strong>Idempotency key</strong>: a value sent with a request so the provider can ignore duplicates.</li>
+</ul>
+<h2 id="doc-chapters-02-payments-and-platform--open-questions">Open questions</h2>
+<ul>
+<li>Who should handle disputed payments, given the code ignores them?</li>
+</ul>
+</section>
+<section class="doc" id="doc-inventory" data-file="inventory.md">
+<p class="doc-file">inventory.md</p>
+<h1 id="doc-inventory--inventory">Inventory</h1>
+<p>Generated by <code>codebase-handover scan</code>. Source: directory walk.
+Commit: not recorded.</p>
+<p>Total: 21 files, 429 lines of text, 13577 bytes.</p>
+<h2 id="doc-inventory--by-kind">By kind</h2>
+<div class="table-wrap"><table><thead><tr><th>kind</th><th style="text-align:right">Files</th><th style="text-align:right">Lines</th></tr></thead><tbody><tr><td>code</td><td style="text-align:right">13</td><td style="text-align:right">328</td></tr><tr><td>config</td><td style="text-align:right">5</td><td style="text-align:right">54</td></tr><tr><td>test</td><td style="text-align:right">2</td><td style="text-align:right">30</td></tr><tr><td>docs</td><td style="text-align:right">1</td><td style="text-align:right">17</td></tr></tbody></table></div>
+<h2 id="doc-inventory--by-language">By language</h2>
+<div class="table-wrap"><table><thead><tr><th>language</th><th style="text-align:right">Files</th><th style="text-align:right">Lines</th></tr></thead><tbody><tr><td>Python</td><td style="text-align:right">11</td><td style="text-align:right">290</td></tr><tr><td>JavaScript</td><td style="text-align:right">1</td><td style="text-align:right">31</td></tr><tr><td>YAML</td><td style="text-align:right">1</td><td style="text-align:right">22</td></tr><tr><td>HTML</td><td style="text-align:right">1</td><td style="text-align:right">17</td></tr><tr><td>Markdown</td><td style="text-align:right">1</td><td style="text-align:right">17</td></tr><tr><td>SQL</td><td style="text-align:right">1</td><td style="text-align:right">17</td></tr><tr><td>TOML</td><td style="text-align:right">1</td><td style="text-align:right">16</td></tr><tr><td>Dockerfile</td><td style="text-align:right">1</td><td style="text-align:right">8</td></tr><tr><td>Env</td><td style="text-align:right">1</td><td style="text-align:right">6</td></tr><tr><td>CSS</td><td style="text-align:right">1</td><td style="text-align:right">3</td></tr><tr><td>Crontab</td><td style="text-align:right">1</td><td style="text-align:right">2</td></tr></tbody></table></div>
+<h2 id="doc-inventory--by-top-level-directory">By top-level directory</h2>
+<div class="table-wrap"><table><thead><tr><th>top-level directory</th><th style="text-align:right">Files</th><th style="text-align:right">Lines</th></tr></thead><tbody><tr><td>app/</td><td style="text-align:right">9</td><td style="text-align:right">260</td></tr><tr><td>(root)</td><td style="text-align:right">6</td><td style="text-align:right">71</td></tr><tr><td>web/</td><td style="text-align:right">3</td><td style="text-align:right">51</td></tr><tr><td>tests/</td><td style="text-align:right">2</td><td style="text-align:right">30</td></tr><tr><td>migrations/</td><td style="text-align:right">1</td><td style="text-align:right">17</td></tr></tbody></table></div>
+</section>
+</main>
+</div>
+<script>
+(function(){
+  var toc=document.getElementById('toc');
+  var menu=document.querySelector('.menu');
+  menu.addEventListener('click',function(){var o=toc.classList.toggle('open');menu.setAttribute('aria-expanded',o?'true':'false');});
+  toc.addEventListener('click',function(e){if(e.target.tagName==='A'&&window.innerWidth<=860){toc.classList.remove('open');menu.setAttribute('aria-expanded','false');}});
+  var blocks=[].slice.call(document.querySelectorAll('.doc h1,.doc h2,.doc h3,.doc h4,.doc p,.doc li,.doc td,.doc pre,.doc blockquote'));
+  var index=blocks.map(function(el,i){if(!el.id)el.id='b-'+i;var doc=el.closest('.doc');var h=doc.querySelector('h1,h2');return{el:el,text:el.textContent,low:el.textContent.toLowerCase(),doc:h?h.textContent:doc.getAttribute('data-file')};});
+  var input=document.getElementById('q');
+  var box=document.getElementById('results');
+  var timer=null;
+  function run(){
+    var q=input.value.trim().toLowerCase();
+    box.textContent='';
+    if(q.length<2){box.hidden=true;return;}
+    var hits=index.filter(function(x){return x.low.indexOf(q)!==-1;});
+    var head=document.createElement('strong');
+    head.textContent=hits.length+' match'+(hits.length===1?'':'es')+(hits.length>100?' (first 100 shown)':'');
+    box.appendChild(head);
+    var ol=document.createElement('ol');
+    hits.slice(0,100).forEach(function(x){
+      var li=document.createElement('li');
+      var a=document.createElement('a');
+      a.href='#'+x.el.id;
+      var at=x.low.indexOf(q);var s=Math.max(0,at-60);
+      a.textContent=(s>0?'\u2026':'')+x.text.slice(s,at+q.length+80).replace(/\s+/g,' ')+(at+q.length+80<x.text.length?'\u2026':'');
+      a.addEventListener('click',function(){x.el.classList.add('hit');setTimeout(function(){x.el.classList.remove('hit');},1600);});
+      var small=document.createElement('small');small.textContent=x.doc;
+      li.appendChild(a);li.appendChild(small);ol.appendChild(li);
+    });
+    box.appendChild(ol);
+    box.hidden=false;
+  }
+  input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(run,120);});
+  input.addEventListener('keydown',function(e){if(e.key==='Escape'){input.value='';run();}});
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>codebase-handover demo</title>
+<!--
+  Demo frames for the README GIF. Self-contained: no external resources.
+  ?frame=N   draws frame N deterministically (used to capture the GIF)
+  ?list=1    writes the frame count and durations (seconds) into the page as JSON
+  no params  plays the frames in a loop
+  The terminal text is real output of codebase-handover run on examples/acme-shop.
+-->
+<style>
+:root{--bg:#0d1117;--win:#161b22;--bar:#21262d;--fg:#d6dbe1;--dim:#8b949e;--green:#3fb950;--red:#ff6b6b;--yellow:#e3b341;--prompt:#58a6ff}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg)}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 40px 36px;font:17px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.headline{font:600 24px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;margin:0 0 18px;color:#f0f3f6;text-align:center;letter-spacing:.01em}
+.win{width:100%;flex:1;min-height:0;display:flex;flex-direction:column;background:var(--win);border:1px solid #30363d;border-radius:10px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.bar{position:relative;height:36px;flex:none;background:var(--bar);display:flex;align-items:center;padding:0 14px;gap:8px}
+.dot{width:12px;height:12px;border-radius:50%;background:#ff5f57}.dot:nth-child(2){background:#febc2e}.dot:nth-child(3){background:#28c840}
+.bar .name{position:absolute;left:0;right:0;text-align:center;font:13px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--dim);pointer-events:none}
+.term{flex:1;min-height:0;overflow:hidden;padding:16px 20px;display:flex;flex-direction:column;justify-content:flex-start}
+.term pre{margin:0;font:inherit;white-space:pre-wrap;word-break:break-word}
+.prompt{color:var(--prompt)}
+.green{color:var(--green)}.red{color:var(--red);font-weight:600}.yellow{color:var(--yellow);font-weight:600}.dim{color:var(--dim)}
+.cursor{display:inline-block;width:.6em;height:1.15em;vertical-align:text-bottom;background:var(--fg);opacity:.85}
+.closing{margin-top:14px;color:#f0f3f6;font:600 19px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+</style>
+</head>
+<body>
+<h1 class="headline" id="headline"></h1>
+<div class="win">
+  <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="name" id="wintitle"></span></div>
+  <div class="term" id="term"><pre id="screen"></pre></div>
+</div>
+<script type="application/json" id="data">{
+ "title": "acme-shop",
+ "headline": "An AI agent wrote a handover guide. Do the line numbers hold up?",
+ "closing": "Every file covered. Every citation checked. Read the warnings yourself.",
+ "steps": [
+  {
+   "cmd": "codebase-handover scan repo --out handover",
+   "out": [
+    [
+     "Scanned 21 files (429 lines) via walk.",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "By kind:",
+     ""
+    ],
+    [
+     "  code              13 files      328 lines",
+     ""
+    ],
+    [
+     "  config             5 files       54 lines",
+     ""
+    ],
+    [
+     "  test               2 files       30 lines",
+     ""
+    ],
+    [
+     "  docs               1 file        17 lines",
+     ""
+    ],
+    [
+     "  ...",
+     "dim"
+    ],
+    [
+     "Wrote handover/inventory.json and handover/inventory.md",
+     ""
+    ]
+   ],
+   "hold": 1.4
+  },
+  {
+   "cmd": "codebase-handover plan check --out handover",
+   "out": [
+    [
+     "Sections: 2",
+     ""
+    ],
+    [
+     "  orders                          12 files",
+     ""
+    ],
+    [
+     "  payments-and-platform            9 files",
+     ""
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "plan check: OK",
+     "green"
+    ]
+   ],
+   "hold": 1.4
+  },
+  {
+   "cmd": "codebase-handover verify citations --out handover-broken",
+   "out": [
+    [
+     "BROKEN     chapters/01-orders.md:62  app/orders/models.py:29-34  - line 34 is past the end of the file (30 lines)",
+     "red"
+    ],
+    [
+     "SUSPICIOUS chapters/01-orders.md:79  app/orders/services.py:24  - `cancel_order` is 33 lines from 24 (window 3)",
+     "yellow"
+    ],
+    [
+     "           text: ...paid order, `cancel_order` (app/orders/services.py:24) calls the provider's refu...",
+     "dim"
+    ],
+    [
+     "           why:  `cancel_order` is the nearest adjacent code span that occurs in the file (2 characters before the citation)",
+     "dim"
+    ],
+    [
+     "           `cancel_order` appears at app/orders/services.py:57",
+     "dim"
+    ],
+    [
+     "",
+     ""
+    ],
+    [
+     "Citations: 62 total, 60 valid, 1 broken, 0 drift, 1 suspicious (window +/-3, drift up to 15)",
+     ""
+    ],
+    [
+     "39 of the valid citations had no identifier to check (only file and line range were checked)",
+     ""
+    ]
+   ],
+   "hold": 4.5,
+   "clear": true
+  },
+  {
+   "cmd": "codebase-handover verify all --out handover --strict",
+   "out": [
+    [
+     "  ...",
+     "dim"
+    ],
+    [
+     "== summary ==",
+     ""
+    ],
+    [
+     "coverage   OK      2 sections, 0 unmentioned files, 0 sections without a chapter",
+     "green"
+    ],
+    [
+     "citations  OK      62 total, 0 broken, 0 drift, 0 suspicious, 39 with no identifier to check",
+     "green"
+    ],
+    [
+     "privacy    OK      0 findings",
+     "green"
+    ]
+   ],
+   "hold": 2.4,
+   "clear": true
+  },
+  {
+   "cmd": "codebase-handover build --out handover",
+   "out": [
+    [
+     "Wrote handover/index.html from 7 Markdown files.",
+     ""
+    ]
+   ],
+   "hold": 1.0
+  }
+ ]
+}</script>
+<script>
+(function () {
+  var DATA = JSON.parse(document.getElementById('data').textContent);
+  document.getElementById('headline').textContent = DATA.headline;
+  document.getElementById('wintitle').textContent = DATA.title;
+  document.title = DATA.title;
+
+  // Build the frame list: each frame is a state plus how long it stays on screen (seconds).
+  var TYPE_STEPS = 6, TYPE_DUR = 0.08, ENTER_DUR = 0.35, LINE_DUR = 0.07;
+  var frames = [{ step: 0, typed: 0, lines: 0, done: false, closing: false, dur: 0.9 }];
+  DATA.steps.forEach(function (s, i) {
+    for (var k = 1; k <= TYPE_STEPS; k++) {
+      frames.push({ step: i, typed: Math.ceil(s.cmd.length * k / TYPE_STEPS), lines: 0, done: false, closing: false, dur: k === TYPE_STEPS ? ENTER_DUR : TYPE_DUR });
+    }
+    for (var n = 1; n <= s.out.length; n++) {
+      if (n < s.out.length && s.out[n - 1][0] === '') continue; // blank lines arrive with the next line
+      frames.push({ step: i, typed: s.cmd.length, lines: n, done: false, closing: false, dur: n === s.out.length ? s.hold : LINE_DUR });
+    }
+  });
+  var last = DATA.steps.length - 1;
+  frames.push({ step: last, typed: DATA.steps[last].cmd.length, lines: DATA.steps[last].out.length, done: true, closing: true, dur: 3.0 });
+
+  function span(text, cls) {
+    var el = document.createElement('span');
+    if (cls) el.className = cls;
+    el.textContent = text;
+    return el;
+  }
+
+  function draw(f) {
+    var screen = document.getElementById('screen');
+    screen.textContent = '';
+    var from = 0;
+    for (var j = 0; j <= f.step; j++) if (DATA.steps[j].clear) from = j;
+    for (var i = from; i <= f.step; i++) {
+      var s = DATA.steps[i];
+      var typed = i < f.step ? s.cmd.length : f.typed;
+      var shown = i < f.step ? s.out.length : f.lines;
+      screen.appendChild(span('$ ', 'prompt'));
+      screen.appendChild(span(s.cmd.slice(0, typed)));
+      if (i === f.step && shown === 0) screen.appendChild(span('', 'cursor'));
+      screen.appendChild(document.createTextNode('\n'));
+      for (var k = 0; k < shown; k++) {
+        screen.appendChild(span(s.out[k][0], s.out[k][1]));
+        screen.appendChild(document.createTextNode('\n'));
+      }
+      if (i < f.step) screen.appendChild(document.createTextNode('\n'));
+    }
+    if (f.closing) {
+      screen.appendChild(document.createTextNode('\n'));
+      screen.appendChild(span('$ ', 'prompt'));
+      screen.appendChild(span('', 'cursor'));
+      var c = document.createElement('div');
+      c.className = 'closing';
+      c.textContent = DATA.closing;
+      screen.appendChild(c);
+    }
+    var term = document.getElementById('term');
+    term.scrollTop = term.scrollHeight;
+  }
+
+  var params = new URLSearchParams(location.search);
+  if (params.has('list')) {
+    document.body.textContent = JSON.stringify({ frames: frames.length, durations: frames.map(function (f) { return f.dur; }) });
+    return;
+  }
+  if (params.has('frame')) {
+    var n = Math.max(0, Math.min(frames.length - 1, parseInt(params.get('frame'), 10) || 0));
+    draw(frames[n]);
+    return;
+  }
+  var idx = 0;
+  (function play() {
+    draw(frames[idx]);
+    var d = frames[idx].dur;
+    idx = (idx + 1) % frames.length;
+    setTimeout(play, d * 1000);
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Assign every file to exactly one section. Section names: lowercase letters, digits and dashes.
+# Columns are separated by a single TAB. Lines starting with # are ignored.
+section	path
+payments-and-platform	.env.example
+payments-and-platform	Dockerfile
+orders	README.md
+orders	app/__init__.py
+orders	app/db.py
+orders	app/jobs/expire_unpaid.py
+orders	app/main.py
+orders	app/orders/models.py
+orders	app/orders/services.py
+payments-and-platform	app/payments/client.py
+payments-and-platform	app/payments/webhooks.py
+payments-and-platform	app/settings.py
+payments-and-platform	crontab
+payments-and-platform	docker-compose.yml
+orders	migrations/001_init.sql
+payments-and-platform	pyproject.toml
+orders	tests/test_orders.py
+payments-and-platform	tests/test_payments.py
+orders	web/checkout.js
+orders	web/index.html
+orders	web/styles.css

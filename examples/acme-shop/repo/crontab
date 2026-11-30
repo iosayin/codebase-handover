@@ -1,0 +1,2 @@
+# m h dom mon dow command
+*/5 * * * * cd /srv && python -m app.jobs.expire_unpaid >> /proc/1/fd/1 2>&1
